@@ -12,6 +12,9 @@
     "content:audit": "node scripts/audit-new-content.mjs"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "6.0.2",
+    "@fontsource/newsreader": "6.0.3",
+    "@fontsource/plus-jakarta-sans": "6.0.2",
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
     "@next/mdx": "^16.2.7",

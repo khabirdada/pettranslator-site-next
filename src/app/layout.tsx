@@ -1,44 +1,34 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-// Font loading is tuned for Core Web Vitals over typographic perfection:
-//
-//   weight: only the specific weights we use, not the full variable range.
-//     The opsz axis we previously loaded pulled the full Newsreader variable
-//     file (~80 KB) which delayed LCP by ~1.4s on Slow 4G. We use display
-//     weights (500) for headings and body (400) for prose only — listing
-//     them explicitly keeps the woff2 payload small (~25–30 KB each).
-//
-//   display: "swap" stays — text renders in the fallback (Times/Georgia/
-//     system serif) immediately at FCP, then swaps in when the woff2
-//     loads. adjustFontFallback (default true) uses size-adjust on the
-//     fallback so the swap doesn't cause CLS.
-//
-//   preload: true (default) — next/font emits <link rel="preload" as=font>
-//     in the head for the route's referenced fonts, so the network
-//     request starts in parallel with HTML parsing.
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
+// Pin font resources locally so production builds do not need Google Fonts.
+const newsreader = localFont({
+  variable: "--font-newsreader", display: "swap",
+  src: [
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-500-italic.woff2", weight: "500", style: "italic" },
+  ],
 });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  weight: ["400", "500", "600"],
-  display: "swap",
+const jakarta = localFont({
+  variable: "--font-plus-jakarta", display: "swap",
+  src: [
+    { path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
 });
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500"],
-  display: "swap",
+const jetbrainsMono = localFont({
+  variable: "--font-jetbrains-mono", display: "swap",
+  src: [
+    { path: "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
