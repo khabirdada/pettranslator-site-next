@@ -130,7 +130,7 @@ const pricingSchema = {
           name: "How does PetTranslator's free tier work?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Try one guest photo without signing in. A free account includes three saved analyses for the lifetime of the account. The free analyses use the same AI reasoning as Premium and Pro; the tiers differ in volume, not in quality.",
+            text: "Try one guest photo without signing in. A free account includes three saved analyses for the lifetime of the account.",
           },
         },
         {
@@ -210,7 +210,6 @@ export default function PricingPage() {
                 "1 pet profile",
                 "Full biometric markers report",
                 "30-day result history",
-                "Same AI model as paid tiers",
               ].map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
                   <span className="text-terra font-mono text-xs mt-1">✓</span>
@@ -248,7 +247,6 @@ export default function PricingPage() {
                 "Vet-ready PDF exports",
                 "Behavioral trends & journal",
                 "30-day result history",
-                "Same AI model as Free",
               ].map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
                   <span className="text-terra font-mono text-xs mt-1">✓</span>
@@ -305,8 +303,7 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* The four-row trust strip — same FAQ surfaced via schema above */}
-        <section className="border-t border-rule pt-8 grid sm:grid-cols-2 gap-x-8 gap-y-6 text-sm mb-12">
+        <section className="border-t border-rule pt-8 grid md:grid-cols-3 gap-x-8 gap-y-6 text-sm mb-12">
           <div>
             <h3 className="font-semibold mb-1">7-day refund window</h3>
             <p className="text-slate leading-relaxed">
@@ -323,12 +320,6 @@ export default function PricingPage() {
             <h3 className="font-semibold mb-1">Your data isn't training material</h3>
             <p className="text-slate leading-relaxed">
               Anthropic processes uploads under enterprise privacy terms — your content is never used to train AI models. Logs auto-purge.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold mb-1">Same AI on every tier</h3>
-            <p className="text-slate leading-relaxed">
-              Free, Premium, and Pro use the same Claude Sonnet 4.6 model and prompt. The tiers differ in volume — never in reasoning quality.
             </p>
           </div>
         </section>
@@ -352,7 +343,6 @@ export default function PricingPage() {
                 {[
                   ["Analyses", "3 lifetime", "30 / month", "75 / month"],
                   ["Pet profiles", "1", "Up to 5", "Up to 15"],
-                  ["AI model", "Sonnet 4.6", "Sonnet 4.6", "Sonnet 4.6"],
                   ["Biometric markers report", "Full", "Full", "Full"],
                   ["Owner action plan (Do/Avoid)", "Yes", "Yes", "Yes"],
                   ["Confidence calibration", "Yes", "Yes", "Yes"],

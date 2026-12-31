@@ -34,7 +34,6 @@ const TIERS = [
       "3 behavioral analyses (lifetime)",
       "1 pet profile, full report",
       "30-day result history",
-      "Same AI model as paid tiers",
     ],
     cta: { label: "Try one photo free", href: "https://app.pettranslator.ai/analyze" },
     recommended: false,
@@ -221,8 +220,7 @@ export function HomePricing() {
         </div>
 
         {/* Trust strip — small reassurance row under the cards. */}
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 text-xs font-mono text-slate-soft border-t border-rule pt-6">
-          <p>· Same Claude Sonnet 4.6 on every plan</p>
+        <div className="mt-10 grid sm:grid-cols-3 gap-x-6 gap-y-3 text-xs font-mono text-slate-soft border-t border-rule pt-6">
           <p>· 7-day refund window on first charge</p>
           <p>· Cancel anytime — one click</p>
           <p>· Your data never trains AI models</p>
