@@ -45,7 +45,13 @@ export default function PrivacyPage() {
             <strong>Signed-in uploads:</strong> photos and individual frames from short clips of your pet, plus any context notes you type. Stored in Supabase Storage with row-level security — only your account can read your own files.
           </li>
           <li>
-            <strong>Analysis history:</strong> the AI report we returned for each upload, plus structured behavioral markers.
+            <strong>Analysis history:</strong> the report we returned for each upload, plus structured behavioral markers.
+          </li>
+          <li>
+            <strong>Journal:</strong> notes and check-ins are private to your account. If you ask for a reminder, we send a generic email without your notes. You can cancel a pending reminder or delete a note in the journal.
+          </li>
+          <li>
+            <strong>Behavior passports:</strong> the card starts private. A share link or QR code lets anyone who has it read the name and caregiver instructions on the card for seven days. Editing the card, replacing the link or revoking it disables the old link. We can’t recall copies someone saved. Your photos, reports and journal aren’t part of the shared card. If you mark interest in a magnet, we store that preference with the card until you remove it or delete the card.
           </li>
           <li>
             <strong>Billing data:</strong> Stripe handles card payments. We record your subscription or the report linked to your one-time PDF payment. We never see, store, or have access to your card number, CVV, or PayPal credentials.
