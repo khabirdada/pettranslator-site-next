@@ -74,7 +74,7 @@ export default function TermsPage() {
           <Link href="/refund-policy" className="text-terra hover:underline">
             Refund policy
           </Link>
-          . Cancel anytime in account settings; access continues through the end of your paid period.
+          . Cancel anytime through Manage billing or cancel on the dashboard and confirm in Stripe; access continues through the end of your paid period.
         </p>
 
         <h2>7. Service availability</h2>
@@ -84,7 +84,7 @@ export default function TermsPage() {
 
         <h2>8. Account termination</h2>
         <p>
-          You can delete your account anytime in account settings — that triggers immediate cancellation and deletion of your stored analyses within 30 days. We may suspend accounts that violate these terms, with notice when feasible.
+          You can request account deletion anytime by emailing privacy@pettranslator.ai — that triggers immediate cancellation and deletion of your stored analyses within 30 days. We may suspend accounts that violate these terms, with notice when feasible.
         </p>
 
         <h2>9. Intellectual property</h2>

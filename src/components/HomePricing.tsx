@@ -85,7 +85,7 @@ export function HomePricing() {
       <div className="mx-auto max-w-6xl px-6 py-10 sm:py-12">
         <p className="label mb-3">§ 05 · Subscription</p>
         <h2 className="mb-3 max-w-2xl">
-          Simple pricing. <em className="text-terra">Cancel in one click.</em>
+          Simple pricing. <em className="text-terra">Cancel anytime.</em>
         </h2>
         <p className="text-slate max-w-prose mb-6">
           Try one photo without signing in. A free account includes three saved analyses. A PDF of a saved report costs $2.99, or comes included with either subscription.
@@ -222,7 +222,7 @@ export function HomePricing() {
         {/* Trust strip — small reassurance row under the cards. */}
         <div className="mt-10 grid sm:grid-cols-3 gap-x-6 gap-y-3 text-xs font-mono text-slate-soft border-t border-rule pt-6">
           <p>· 7-day refund window on first charge</p>
-          <p>· Cancel anytime — one click</p>
+          <p>· Cancel from your dashboard</p>
           <p>· Your data never trains AI models</p>
         </div>
       </div>

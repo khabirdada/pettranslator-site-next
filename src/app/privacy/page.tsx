@@ -39,10 +39,10 @@ export default function PrivacyPage() {
             <strong>Account data:</strong> we use your email for sign-in and account messages. SMTP2GO delivers onboarding emails, which include an unsubscribe link.
           </li>
           <li>
-            <strong>Guest preview:</strong> your browser resizes your photo. We send it to Anthropic for analysis without saving the preview to your account or our photo library. To limit abuse we store a keyed hash of your IP address for a daily quota. Older quota records are cleared on subsequent requests.
+            <strong>Guest preview:</strong> your browser resizes your photo. We send it to Anthropic for analysis without adding it to our photo library. If you choose Save this report, the report stays in this browser for up to 30 minutes from analysis. We save it to your account only when you sign in and confirm. To limit abuse we store a keyed hash of your IP address for a daily quota. Older quota records are cleared on subsequent requests.
           </li>
           <li>
-            <strong>Signed-in uploads:</strong> photos and short clips of your pet, plus any context notes you type. Stored in Supabase Storage with row-level security — only your account can read your own files.
+            <strong>Signed-in uploads:</strong> photos and individual frames from short clips of your pet, plus any context notes you type. Stored in Supabase Storage with row-level security — only your account can read your own files.
           </li>
           <li>
             <strong>Analysis history:</strong> the AI report we returned for each upload, plus structured behavioral markers.
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>Access — get a copy of everything we have on file for your account.</li>
-          <li>Delete — wipe your account, photos, and analysis history. One-click in account settings, takes effect within 30 days.</li>
+          <li>Delete — wipe your account, photos, and analysis history. Email privacy@pettranslator.ai to request deletion within 30 days.</li>
           <li>Correct — fix errors in your profile.</li>
           <li>Export — download your analysis history as JSON or PDF.</li>
           <li>Opt-out of marketing — every email has a one-click unsubscribe.</li>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
 
         <h2>Cookies</h2>
         <p>
-          We use cookies to keep you signed in, remember your selected plan during login and limit guest previews. The preview cookie lasts up to one year. Google Analytics may also set cookies.
+          We use cookies to keep you signed in, remember your selected plan during login and limit guest previews. The guest limit cookie lasts up to one year. Separate temporary cookies carry your report through sign-in only if you choose to save it. Google Analytics may also set cookies.
         </p>
 
         <h2>International data</h2>

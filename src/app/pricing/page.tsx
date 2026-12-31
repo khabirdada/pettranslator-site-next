@@ -138,7 +138,7 @@ const pricingSchema = {
           name: "Can I cancel my subscription anytime?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. One click in your account settings cancels your subscription. You keep access through the end of the billing period you've already paid for. No questions asked.",
+            text: "Yes. From your dashboard, select Manage billing or cancel and confirm cancellation in Stripe. You keep access through the paid period.",
           },
         },
         {
@@ -162,7 +162,7 @@ const pricingSchema = {
           name: "Can I upgrade or downgrade between Premium and Pro?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Changes take effect on the next billing cycle. Upgrading from Premium to Pro gives you the higher analysis count immediately; downgrading from Pro to Premium happens at the end of your current paid period.",
+            text: "Contact hello@pettranslator.ai for help changing plans.",
           },
         },
       ],
@@ -191,7 +191,7 @@ export default function PricingPage() {
           Read your pet, <em className="text-terra">properly</em>.
         </h1>
         <p className="text-slate text-lg max-w-prose mb-8">
-          Try a photo without signing in. Create a free account for three saved analyses, including videos. Download one saved report as a PDF for $2.99 without a subscription. Premium and Pro include PDF exports.
+          Try a photo without signing in. Save one guest report within 30 minutes in the same browser. Your free account also includes three analyses of photos or videos. Download one saved report as a PDF for $2.99 without a subscription. Premium and Pro include PDF exports.
         </p>
 
         <div className="grid sm:grid-cols-3 gap-6 mb-10">
@@ -311,9 +311,9 @@ export default function PricingPage() {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold mb-1">Cancel anytime, one click</h3>
+            <h3 className="font-semibold mb-1">Cancel anytime</h3>
             <p className="text-slate leading-relaxed">
-              Cancel in your account settings. Access continues through the period you've already paid for — no clawback.
+              From your dashboard, select Manage billing or cancel and confirm in Stripe. You keep access through the paid period.
             </p>
           </div>
           <div>

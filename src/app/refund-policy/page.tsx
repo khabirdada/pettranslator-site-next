@@ -63,7 +63,7 @@ export default function RefundPolicyPage() {
 
         <h2>Cancellations (after the 7-day window)</h2>
         <p>
-          After 7 days, Premium is not refundable for the period you've already paid for — but you can cancel anytime in your account settings with one click. Your access continues through the end of the billing period you've paid for, and you're not charged again. No prorated refunds for unused days.
+          After 7 days, Premium is not refundable for the period you've already paid for — but you can cancel anytime by selecting Manage billing or cancel on your dashboard and confirming in Stripe. Your access continues through the end of the billing period you've paid for, and you're not charged again. No prorated refunds for unused days.
         </p>
 
         <h2>Annual subscriptions</h2>
