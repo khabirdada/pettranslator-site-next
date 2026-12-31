@@ -13,6 +13,7 @@ import {
   heroCardSrc,
   heroImageExists,
 } from "@/lib/content";
+import { TryItCTA } from "@/components/blog/TryItCTA";
 import { mdxComponents } from "@/components/mdx-components";
 
 // Pre-render all article URLs at build time (static export).
@@ -264,7 +265,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <article className="prose-editorial">
           <MDXRemote
             source={body}
-            components={mdxComponents}
+            components={{...mdxComponents, TryItCTA: () => <TryItCTA slug={slug} />}}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
           />
         </article>

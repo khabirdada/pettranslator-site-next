@@ -36,7 +36,7 @@ const TIERS = [
       "30-day result history",
       "Same AI model as paid tiers",
     ],
-    cta: { label: "Start with 3 free", href: "https://app.pettranslator.ai/login" },
+    cta: { label: "Try one photo free", href: "https://app.pettranslator.ai/analyze" },
     recommended: false,
   },
   {
@@ -89,8 +89,7 @@ export function HomePricing() {
           Simple pricing. <em className="text-terra">Cancel in one click.</em>
         </h2>
         <p className="text-slate max-w-prose mb-6">
-          Try it free — three full analyses, no signup. Upgrade only if you'd
-          actually use it month after month.
+          Try one photo without signing in. A free account includes three saved analyses. A PDF of a saved report costs $2.99, or comes included with either subscription.
         </p>
 
         {/* Monthly / Annual toggle.
@@ -189,7 +188,7 @@ export function HomePricing() {
                   )}
                   {isFree && (
                     <p className="text-xs text-slate-soft font-mono mt-1.5">
-                      No credit card · no signup
+                      No card · sign in to save
                     </p>
                   )}
                   {!isFree && !showEquivalent && (
@@ -209,7 +208,7 @@ export function HomePricing() {
                 </ul>
 
                 <a
-                  href={tier.cta.href}
+                  href={isFree ? tier.cta.href : tier.cta.href + "?intent=" + tier.id + "&interval=" + interval}
                   className={`btn w-full justify-center ${
                     tier.recommended ? "" : "btn-light"
                   }`}

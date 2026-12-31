@@ -45,14 +45,14 @@ export default function HomePage() {
                 href="https://app.pettranslator.ai/analyze"
                 className="btn"
               >
-                Start with 3 free →
+                Try one photo free →
               </a>
               <Link href="/blog" className="btn btn-light">
                 Read the journal
               </Link>
             </div>
             <p className="label mt-4 text-xs text-slate-soft">
-              No credit card · No signup for the first analysis · AVSAB-aligned
+              No credit card · No signup for a guest photo · AVSAB-aligned
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export default function HomePage() {
             <p className="mb-1">Methodology · multimodal AI, AVSAB-aligned</p>
             <p className="mb-1">Focus · canine + feline</p>
             <p className="mb-1">Privacy · <strong className="text-ink">your data never trains AI</strong></p>
-            <p>Delivery · ~10 seconds</p>
+            <p>Typical wait · about 30 seconds</p>
           </aside>
         </div>
       </section>
@@ -188,7 +188,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6 py-10 sm:py-12">
           <p className="label mb-3">§ 04 · The process</p>
           <h2 className="mb-8 max-w-2xl">
-            Three chapters, about <em className="text-terra">ten seconds.</em>
+            From a photo to <em className="text-terra">next steps.</em>
           </h2>
           <div className="grid sm:grid-cols-3 gap-8">
             {[
@@ -205,7 +205,7 @@ export default function HomePage() {
               {
                 num: "Chapter III — Read",
                 title: <>The report, <em className="text-terra">delivered.</em></>,
-                body: "Instant observations, behavioral interpretation, confidence score, Do/Avoid action plan — in about ten seconds. PDF-exportable on Premium.",
+                body: "Instant observations, behavioral interpretation, confidence score, Do/Avoid action plan. PDF export is available for saved reports.",
               },
             ].map((c, i) => (
               <article key={i}>
@@ -282,13 +282,13 @@ export default function HomePage() {
             Read your pet, <em className="text-terra">properly.</em>
           </h2>
           <p className="text-slate text-lg leading-relaxed max-w-prose mx-auto mb-8">
-            Upload a photo or short video of your dog or cat. In about ten seconds, the AI returns a structured observation report — visible markers, behavioral interpretation, and a Do/Avoid action plan. Three free analyses to start, no signup, no card.
+            Try a photo as a guest or sign in for short videos. The AI returns a structured observation report — visible markers, behavioral interpretation, and a Do/Avoid action plan. Get three saved analyses with a free account. No card needed.
           </p>
           <a
             href="https://app.pettranslator.ai/analyze"
             className="btn"
           >
-            Start with 3 free →
+            Try one photo free →
           </a>
         </div>
       </section>

@@ -44,7 +44,7 @@ const pricingSchema = {
           price: "0.00",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
-          url: "https://app.pettranslator.ai/login",
+          url: "https://app.pettranslator.ai/analyze",
         },
         {
           "@type": "Offer",
@@ -122,7 +122,7 @@ const pricingSchema = {
           name: "What's the difference between Premium and Pro?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Premium ($4.99/mo or $39.99/yr) covers 30 behavioral analyses per month across up to 5 pet profiles. Pro ($9.99/mo) covers 75 analyses per month across up to 15 pet profiles, plus vet-ready PDF exports and a priority analysis queue. Pro is built for breeders, multi-pet households, fosters, and shelter volunteers.",
+            text: "Premium ($4.99/mo or $39.99/yr) covers 30 behavioral analyses per month across up to 5 pet profiles and includes PDF exports. Pro ($9.99/mo or $79.99/yr) covers 75 analyses per month across up to 15 pet profiles, plus vet-ready PDF exports and a priority analysis queue. Pro is built for breeders, multi-pet households, fosters, and shelter volunteers.",
           },
         },
         {
@@ -130,7 +130,7 @@ const pricingSchema = {
           name: "How does PetTranslator's free tier work?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You get 3 full behavioral analyses, lifetime — not daily or monthly. No credit card, no signup required to try. The free analyses use the same AI reasoning as Premium and Pro; the tiers differ in volume, not in quality.",
+            text: "Try one guest photo without signing in. A free account includes three saved analyses for the lifetime of the account. The free analyses use the same AI reasoning as Premium and Pro; the tiers differ in volume, not in quality.",
           },
         },
         {
@@ -191,8 +191,7 @@ export default function PricingPage() {
           Read your pet, <em className="text-terra">properly</em>.
         </h1>
         <p className="text-slate text-lg max-w-prose mb-8">
-          Start free — 3 analyses with no signup. Upgrade to Premium for monthly
-          consistency, or Pro for power-user volume across the whole household.
+          Try a photo without signing in. Create a free account for three saved analyses, including videos. Download one saved report as a PDF for $2.99 without a subscription. Premium and Pro include PDF exports.
         </p>
 
         <div className="grid sm:grid-cols-3 gap-6 mb-10">
@@ -220,10 +219,10 @@ export default function PricingPage() {
               ))}
             </ul>
             <a
-              href="https://app.pettranslator.ai/login"
+              href="https://app.pettranslator.ai/analyze"
               className="btn btn-light w-full justify-center"
             >
-              Start with 3 free →
+              Try one photo free →
             </a>
           </div>
 
@@ -246,6 +245,7 @@ export default function PricingPage() {
               {[
                 "30 behavioral analyses per month",
                 "Up to 5 pet profiles",
+                "Vet-ready PDF exports",
                 "Behavioral trends & journal",
                 "30-day result history",
                 "Same AI model as Free",
@@ -257,7 +257,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <a
-              href="https://app.pettranslator.ai/pricing"
+              href="https://app.pettranslator.ai/pricing?intent=premium&interval=monthly"
               className="btn w-full justify-center"
             >
               Get Premium →
@@ -294,7 +294,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <a
-              href="https://app.pettranslator.ai/pricing"
+              href="https://app.pettranslator.ai/pricing?intent=pro&interval=monthly"
               className="btn btn-light w-full justify-center"
             >
               Get Pro →
@@ -358,7 +358,7 @@ export default function PricingPage() {
                   ["Confidence calibration", "Yes", "Yes", "Yes"],
                   ["History retention", "30 days", "Unlimited", "Unlimited"],
                   ["Behavioral trends across uploads", "—", "Yes", "Yes"],
-                  ["Vet-ready PDF export", "—", "—", "Yes"],
+                  ["Vet-ready PDF export", "$2.99 each", "Included", "Included"],
                   ["Priority analysis queue", "—", "—", "Yes"],
                   ["Daily safety ceiling", "—", "10 / day", "25 / day"],
                   ["Billing", "—", "Monthly or Annual", "Monthly or Annual"],

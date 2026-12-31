@@ -30,28 +30,31 @@ export default function PrivacyPage() {
         Privacy <em className="text-terra">policy</em>.
       </h1>
 
-      <p className="label text-slate-soft mb-8">Effective June 1, 2026 · Version 1.0</p>
+      <p className="label text-slate-soft mb-8">Updated December 31, 2026</p>
 
       <div className="prose-editorial">
         <h2>What we collect</h2>
         <ul>
           <li>
-            <strong>Account data:</strong> email address (required), display name (optional). That's the entire account profile.
+            <strong>Account data:</strong> we use your email for sign-in and account messages. SMTP2GO delivers onboarding emails, which include an unsubscribe link.
           </li>
           <li>
-            <strong>Uploaded content:</strong> photos and short clips of your pet, plus any context notes you type. Stored in Supabase Storage with row-level security — only your account can read your own files.
+            <strong>Guest preview:</strong> your browser resizes your photo. We send it to Anthropic for analysis without saving the preview to your account or our photo library. To limit abuse we store a keyed hash of your IP address for a daily quota. Older quota records are cleared on subsequent requests.
+          </li>
+          <li>
+            <strong>Signed-in uploads:</strong> photos and short clips of your pet, plus any context notes you type. Stored in Supabase Storage with row-level security — only your account can read your own files.
           </li>
           <li>
             <strong>Analysis history:</strong> the AI report we returned for each upload, plus structured behavioral markers.
           </li>
           <li>
-            <strong>Billing data:</strong> handled entirely by Stripe and PayPal — we receive a subscription ID and your billing email. We never see, store, or have access to your card number, CVV, or PayPal credentials.
+            <strong>Billing data:</strong> Stripe handles card payments. We record your subscription or the report linked to your one-time PDF payment. We never see, store, or have access to your card number, CVV, or PayPal credentials.
           </li>
           <li>
             <strong>Technical data:</strong> session timestamps, IP address (for rate-limiting), browser user-agent, error logs. Auto-purged after 90 days.
           </li>
           <li>
-            <strong>Analytics:</strong> we use privacy-preserving analytics (no third-party tracking pixels, no cross-site cookies, no Facebook Pixel, no Google Analytics by default). Page-view and conversion events only.
+            <strong>Analytics:</strong> we use Google Analytics and Cloudflare Web Analytics to understand traffic and actions such as sign-ins, completed analyses and checkout starts. We do not include your photos or report text in these events.
           </li>
         </ul>
 
@@ -105,7 +108,7 @@ export default function PrivacyPage() {
 
         <h2>Cookies</h2>
         <p>
-          We use a single first-party session cookie to keep you logged in. No third-party advertising cookies, no fingerprinting. If you decline cookies entirely, the Service won't work — but we never set them for tracking purposes alone.
+          We use cookies to keep you signed in, remember your selected plan during login and limit guest previews. The preview cookie lasts up to one year. Google Analytics may also set cookies.
         </p>
 
         <h2>International data</h2>
