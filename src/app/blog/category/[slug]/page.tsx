@@ -112,7 +112,7 @@ export default async function CategoryPage({ params }: PageProps) {
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {posts.map((post) => (
             <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="group block">
+              <Link href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="group block">
                 <div className="aspect-[16/10] rounded-2xl bg-paper-deep mb-4 overflow-hidden">
                   {heroImageExists(post.heroImage) ? (
                     // eslint-disable-next-line @next/next/no-img-element

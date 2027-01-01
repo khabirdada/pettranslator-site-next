@@ -98,6 +98,7 @@ const prompts: Record<string, [Subject, string]> = {
   "why-cat-peeing-outside-litter-box": ["cat", "Note your cat’s posture for a vet visit."],
   "why-do-cats-chase-their-tails": ["cat", "Check your cat’s posture after a tail chase."],
   "why-do-cats-slap-with-their-paws": ["cat", "Where are the ears before a paw swipe?"],
+  "why-do-cats-touch-noses": ["cat", "How does your cat stand after a greeting?"],
   "why-do-dogs-cross-their-paws": ["dog", "How relaxed are those crossed paws?"],
   "why-do-my-cats-fight-at-night": ["cat", "Check one cat’s posture after a night fight."],
   "why-does-my-cat-bring-me-toys": ["cat", "What does your cat do at toy drop-off?"],

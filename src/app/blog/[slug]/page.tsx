@@ -296,7 +296,7 @@ export default async function ArticlePage({ params }: PageProps) {
               {related.map((r) => (
                 <li key={r.slug}>
                   <Link
-                    href={`/blog/${r.slug}`}
+                    href={`/blog/${r.slug}`} target="_blank" rel="noopener noreferrer"
                     className="group block"
                   >
                     <p className="label mb-1">{r.readingTime}</p>

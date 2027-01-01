@@ -1,4 +1,5 @@
 const prompts: Record<string,string> = {
+  "why-do-cats-touch-noses": "Use a photo you already have of one cat after a greeting. Check the ears and stance. A still image can’t show whether the other cat let them walk away.",
   "do-pet-translator-apps-work": "Can you spot the same cues as the AI? Compare its observations with your own before reading the interpretation.",
   "why-does-my-dog-sit-alone-in-another-room": "Use a photo you already have of your dog resting. Look for loose or tense posture without disturbing them.",
   "why-do-my-cats-fight-at-night": "Choose a clear photo of one cat after things have settled. A single frame can’t tell you who started a fight.",

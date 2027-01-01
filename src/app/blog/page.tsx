@@ -152,7 +152,7 @@ function ArticleCard({
 }) {
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
       className="group block"
     >
       <div

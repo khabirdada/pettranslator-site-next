@@ -10,17 +10,27 @@ import { TryItCTA } from "@/components/blog/TryItCTA";
 import { Callout } from "@/components/blog/Callout";
 
 export const mdxComponents: MDXComponents = {
-  a: ({ href, children, ...props }) => {
+  a: ({ href, children, rel, ...props }) => {
+    if (href && !href.startsWith("#") && /^(https?:|\/)/i.test(href)) {
+      const tokens = new Set((rel ?? "").split(/\s+/).filter(Boolean));
+      tokens.add("noopener");
+      tokens.add("noreferrer");
+      if (tokens.has("sponsored") || /^https?:\/\/(?:[\w-]+\.)*(?:amazon\.com|amzn\.to)\//i.test(href)) {
+        tokens.add("sponsored");
+        tokens.add("nofollow");
+      }
+      return <a {...props} href={href} target="_blank" rel={[...tokens].join(" ")}>{children}</a>;
+    }
     const isInternal = href?.startsWith("/") || href?.startsWith("#");
     if (isInternal && href) {
       return (
-        <Link href={href} {...props}>
+        <Link href={href} rel={rel} {...props}>
           {children}
         </Link>
       );
     }
     return (
-      <a href={href} {...props}>
+      <a href={href} rel={rel} {...props}>
         {children}
       </a>
     );

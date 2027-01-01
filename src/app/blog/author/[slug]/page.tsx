@@ -79,7 +79,7 @@ export default async function AuthorPage({ params }: PageProps) {
           {posts.map((post) => (
             <li key={post.slug} className="border-b border-rule">
               <Link
-                href={`/blog/${post.slug}`}
+                href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
                 className="flex items-baseline justify-between py-4 hover:text-terra transition"
               >
                 <span className="font-serif text-lg leading-snug">{post.title}</span>
