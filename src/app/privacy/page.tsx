@@ -117,10 +117,13 @@ export default function PrivacyPage() {
           We use cookies to keep you signed in, remember your selected plan during login and limit guest previews. The guest limit cookie lasts up to one year. Separate temporary cookies carry your report through sign-in only if you choose to save it. Google Analytics may also set cookies.
         </p>
         <p>
-          When you use the fixed analyzer button on a blog post, we record the article and time.
+          We count visible blog page views and clicks on the fixed analyzer button using the
+          article, time, button version and a random ID for that page view.
           A first-party cookie remembers the most recent click for up to 30 days. If you create
           and verify an account in that browser, we link the click to your account ID to count
-          signups and paid subscriptions by article. We skip this tracking when your browser
+          signups, completed member analyses, subscription checkout starts, expired checkouts and
+          paid subscriptions by article. These counts don’t include photos or report text.
+          We skip this tracking when your browser
           sends a Global Privacy Control or Do Not Track signal.
         </p>
 

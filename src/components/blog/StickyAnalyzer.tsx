@@ -5,9 +5,42 @@ import styles from "./StickyAnalyzer.module.css";
 
 type Props = { slug: string; label: string; question: string };
 
+const app = "https://app.pettranslator.ai";
+function optedOut() {
+  return navigator.doNotTrack === "1" || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl;
+}
+
 export default function StickyAnalyzer({ slug, label, question }: Props) {
   const [closed, setClosed] = useState(false);
   const bar = useRef<HTMLElement>(null);
+
+  const [visit,setVisit] = useState<{query:string;variant:string}|null>(null);
+  const article = "article=" + encodeURIComponent(slug);
+  useEffect(() => {
+    let sent = false;
+    function recordView() {
+      if (sent || document.visibilityState !== "visible") return;
+      sent = true;
+      if (optedOut()) {
+        setVisit({query:"",variant:"off"});
+        return;
+      }
+      if (!crypto.randomUUID) return;
+      const variant = "base";
+      const query = article + "&variant=" + variant + "&view=" + crypto.randomUUID();
+      setVisit({query,variant});
+      if (location.origin !== "https://pettranslator.ai" && location.origin !== "https://www.pettranslator.ai") return;
+      void fetch(app + "/api/blog-view?" + query, {
+        method:"POST", mode:"no-cors", credentials:"omit", keepalive:true, referrerPolicy:"strict-origin"
+      }).catch(()=>{});
+    }
+    const frame = requestAnimationFrame(recordView);
+    document.addEventListener("visibilitychange", recordView);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", recordView);
+    };
+  }, [article]);
 
   // Reserve room for the last link and for keyboard or anchor navigation.
   useEffect(() => {
@@ -29,11 +62,12 @@ export default function StickyAnalyzer({ slug, label, question }: Props) {
     <aside className={styles.bar} aria-label="Try the photo analyzer" ref={bar} data-nosnippet="">
       <div className={styles.row}>
         <p className={styles.prompt}>{question}</p>
-        <a className={styles.action} href={`https://app.pettranslator.ai/api/blog-click?article=${encodeURIComponent(slug)}`}
+        <a className={styles.action} href={visit?.variant==="off" ? app+"/analyze" : app+"/api/blog-click?"+(visit?.query ?? article)}
           target="_blank" rel="noopener noreferrer"
           onClick={() => {
+            if (optedOut()) return;
             const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
-            analytics.gtag?.("event", "blog_sticky_analyzer_click", { article_slug: slug, link_text: label });
+            analytics.gtag?.("event", "blog_sticky_analyzer_click", { article_slug: slug, link_text: label, button_version: visit?.variant ?? "legacy" });
           }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M3 6.5h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/>
