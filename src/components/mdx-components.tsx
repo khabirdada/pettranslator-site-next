@@ -26,13 +26,17 @@ export const mdxComponents: MDXComponents = {
     );
   },
   table: ({ children, className, ...props }: ComponentPropsWithoutRef<"table">) => (
-    <div className="my-7 w-full overflow-x-auto rounded-xl border border-rule">
+    <div className="my-7 w-full min-w-0">
+      <span className="table-scroll-tip">Scroll sideways to compare columns →</span>
+      <div className="w-full overflow-x-auto rounded-xl border border-rule" tabIndex={0}
+        role="region" aria-label="Scrollable comparison table">
       <table
-        className={`min-w-[42rem] w-full border-collapse text-left text-sm ${className ?? ""}`}
+        className={`min-w-[36rem] w-full border-collapse text-left text-sm ${className ?? ""}`}
         {...props}
       >
         {children}
       </table>
+      </div>
     </div>
   ),
   TryItCTA,

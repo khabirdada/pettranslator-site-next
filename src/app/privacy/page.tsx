@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         Privacy <em className="text-terra">policy</em>.
       </h1>
 
-      <p className="label text-slate-soft mb-8">Updated December 31, 2026</p>
+      <p className="label text-slate-soft mb-8">Updated January 1, 2027</p>
 
       <div className="prose-editorial">
         <h2>What we collect</h2>
@@ -115,6 +115,13 @@ export default function PrivacyPage() {
         <h2>Cookies</h2>
         <p>
           We use cookies to keep you signed in, remember your selected plan during login and limit guest previews. The guest limit cookie lasts up to one year. Separate temporary cookies carry your report through sign-in only if you choose to save it. Google Analytics may also set cookies.
+        </p>
+        <p>
+          When you use the fixed analyzer button on a blog post, we record the article and time.
+          A first-party cookie remembers the most recent click for up to 30 days. If you create
+          and verify an account in that browser, we link the click to your account ID to count
+          signups and paid subscriptions by article. We skip this tracking when your browser
+          sends a Global Privacy Control or Do Not Track signal.
         </p>
 
         <h2>International data</h2>

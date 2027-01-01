@@ -168,6 +168,18 @@ em { font-style: italic; }
   margin: 2.5rem 0;
 }
 .prose-editorial table { margin: 0; }
+.table-scroll-tip { display: none; }
+@media screen and (max-width: 640px) {
+  .table-scroll-tip {
+    display: block;
+    color: var(--slate);
+    font-size: .8rem;
+    margin-bottom: .4rem;
+  }
+  .prose-editorial :is(th, td) { padding: .65rem .75rem; }
+  .prose-editorial :is(p, li, a, code), main :is(h1, h2, h3) { overflow-wrap: anywhere; }
+  .prose-editorial .btn { flex-wrap: wrap; max-width: 100%; }
+}
 .prose-editorial th,
 .prose-editorial td {
   min-width: 9rem;

@@ -10,5 +10,5 @@ export const STATIC_PAGE_LAST_MODIFIED = {
   "/pricing": "2026-12-31",
   "/refund-policy": "2026-12-31",
   "/terms": "2026-12-31",
-  "/privacy": "2026-12-31",
+  "/privacy": "2027-01-01",
 } as const;

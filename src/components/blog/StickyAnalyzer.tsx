@@ -29,7 +29,7 @@ export default function StickyAnalyzer({ slug, label, question }: Props) {
     <aside className={styles.bar} aria-label="Try the photo analyzer" ref={bar} data-nosnippet="">
       <div className={styles.row}>
         <p className={styles.prompt}>{question}</p>
-        <a className={styles.action} href="https://app.pettranslator.ai/analyze"
+        <a className={styles.action} href={`https://app.pettranslator.ai/api/blog-click?article=${encodeURIComponent(slug)}`}
           target="_blank" rel="noopener noreferrer"
           onClick={() => {
             const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
