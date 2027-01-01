@@ -14,6 +14,8 @@ import {
   heroImageExists,
 } from "@/lib/content";
 import { TryItCTA } from "@/components/blog/TryItCTA";
+import StickyAnalyzer from "@/components/blog/StickyAnalyzer";
+import { articlePrompt } from "@/lib/article-prompts";
 import { mdxComponents } from "@/components/mdx-components";
 
 // Pre-render all article URLs at build time (static export).
@@ -308,6 +310,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </section>
         )}
       </main>
+      <StickyAnalyzer key={slug} slug={slug} {...articlePrompt(slug)} />
     </>
   );
 }

@@ -46,6 +46,10 @@
 }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media screen {
+  html { scroll-padding-bottom: var(--analyzer-space, 0px); }
+  body { padding-bottom: var(--analyzer-space, 0px); }
+}
 body {
   background: var(--paper);
   color: var(--ink);
