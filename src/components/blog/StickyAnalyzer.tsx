@@ -3,14 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./StickyAnalyzer.module.css";
 
-type Props = { slug: string; label: string; question: string };
+type Props = { slug: string; label: string; alternative: string; question: string };
+
+function buttonVersion() {
+  const key = "pt-sticky-copy-v1";
+  const pick = crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? "a" : "b";
+  try {
+    const saved = sessionStorage.getItem(key);
+    if (saved === "a" || saved === "b") return saved;
+    sessionStorage.setItem(key,pick);
+  } catch {
+    // Storage may be disabled. Keep the same version for this page view.
+  }
+  return pick;
+}
 
 const app = "https://app.pettranslator.ai";
 function optedOut() {
   return navigator.doNotTrack === "1" || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl;
 }
 
-export default function StickyAnalyzer({ slug, label, question }: Props) {
+export default function StickyAnalyzer({ slug, label: original, alternative, question }: Props) {
   const [closed, setClosed] = useState(false);
   const bar = useRef<HTMLElement>(null);
 
@@ -26,7 +39,7 @@ export default function StickyAnalyzer({ slug, label, question }: Props) {
         return;
       }
       if (!crypto.randomUUID) return;
-      const variant = "base";
+      const variant = buttonVersion();
       const query = article + "&variant=" + variant + "&view=" + crypto.randomUUID();
       setVisit({query,variant});
       if (location.origin !== "https://pettranslator.ai" && location.origin !== "https://www.pettranslator.ai") return;
@@ -57,6 +70,7 @@ export default function StickyAnalyzer({ slug, label, question }: Props) {
     };
   }, [closed]);
 
+  const label = visit?.variant === "b" ? alternative : original;
   if (closed) return null;
   return (
     <aside className={styles.bar} aria-label="Try the photo analyzer" ref={bar} data-nosnippet="">

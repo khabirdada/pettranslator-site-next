@@ -118,7 +118,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           We count visible blog page views and clicks on the fixed analyzer button using the
-          article, time, button version and a random ID for that page view.
+          article, time, button version and a random ID for that page view. Session storage
+          keeps the same button wording while you browse in a tab.
           A first-party cookie remembers the most recent click for up to 30 days. If you create
           and verify an account in that browser, we link the click to your account ID to count
           signups, completed member analyses, subscription checkout starts, expired checkouts and

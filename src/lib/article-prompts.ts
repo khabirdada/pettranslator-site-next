@@ -120,5 +120,5 @@ export function articlePrompt(slug: string) {
   const entry = prompts[slug];
   if (!entry) throw new Error("Add an article-specific analyzer prompt for " + slug);
   const [subject, question] = entry;
-  return { label: "Analyze my " + subject, question };
+  return { label: "Analyze my " + subject, alternative: "Check my " + subject + "’s cues", question };
 }
