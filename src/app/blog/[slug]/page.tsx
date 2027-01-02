@@ -16,6 +16,7 @@ import {
 import { TryItCTA } from "@/components/blog/TryItCTA";
 import StickyAnalyzer from "@/components/blog/StickyAnalyzer";
 import { articlePrompt } from "@/lib/article-prompts";
+import { relatedPosts } from "@/lib/related-posts";
 import { mdxComponents } from "@/components/mdx-components";
 
 // Pre-render all article URLs at build time (static export).
@@ -107,10 +108,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const author = getAuthor(post.author);
   const category = getCategory(post.category);
 
-  // Sibling articles in the same category — used in related-articles below.
-  const related = getAllPosts()
-    .filter((p) => p.category === post.category && p.slug !== slug)
-    .slice(0, 4);
+  const related = relatedPosts(post, getAllPosts());
 
   const url = `https://pettranslator.ai/blog/${slug}`;
 
