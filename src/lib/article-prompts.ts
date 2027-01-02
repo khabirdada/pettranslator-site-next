@@ -53,6 +53,7 @@ const prompts: Record<string, [Subject, string]> = {
   "dog-resource-guarding": ["dog", "Use an old photo taken away from the bowl."],
   "dog-separation-anxiety": ["dog", "Use a still from your home camera."],
   "dog-sniffing-ground-stress": ["dog", "Check the leash and stance during a sniff."],
+  "dog-suddenly-sleeping-on-floor-instead-of-my-bed": ["dog", "How does your dog rest beside the bed?"],
   "dog-stiff-body-language": ["dog", "Where does your dog hold tension?"],
   "dog-stress-ladder": ["dog", "Which early stress cues are visible?"],
   "dog-tail-position-chart": ["dog", "Compare tail height with the rest of the body."],
